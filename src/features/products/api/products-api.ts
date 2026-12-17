@@ -32,6 +32,7 @@ function providesProductListTags(result?: ProductsApiResponse) {
 }
 
 export const productsApi = baseApi.injectEndpoints({
+  overrideExisting: process.env.NODE_ENV === 'development',
   endpoints: (builder) => ({
     getProducts: builder.query<ProductsApiResponse, ProductsQueryArgs | void>({
       query: (args) => {

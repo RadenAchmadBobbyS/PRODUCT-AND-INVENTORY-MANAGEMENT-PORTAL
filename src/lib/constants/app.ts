@@ -7,6 +7,7 @@ export const API_CONFIG = {
   baseUrl:
     process.env.NEXT_PUBLIC_DUMMYJSON_BASE_URL?.trim() ||
     'https://dummyjson.com',
+  imageHostnames: ['cdn.dummyjson.com'],
 } as const;
 
 export const PRODUCT_CONFIG = {
@@ -20,4 +21,5 @@ export const ROUTES = {
   home: '/',
   products: '/products',
   createProduct: '/products/new',
+  productDetail: (id: number | string) => `/products/${id}`,
 } as const;

@@ -26,8 +26,8 @@ export function Input({
     [hintId, errorId].filter(Boolean).join(' ') || undefined;
 
   return (
-    <div className="flex flex-col gap-1.5">
-      {label && <Label htmlFor="title">{label}</Label>}
+    <div className='flex flex-col gap-1.5'>
+      {label && <Label htmlFor={inputId}>{label}</Label>}
 
       <input
         id={inputId}
@@ -45,13 +45,13 @@ export function Input({
       />
 
       {hint && !error && (
-        <p id={hintId} className="text-xs text-slate-500">
+        <p id={hintId} className='text-xs text-slate-500'>
           {hint}
         </p>
       )}
 
       {error && (
-        <p id={errorId} className="text-xs text-red-500">
+        <p id={errorId} className='text-xs text-red-500'>
           {error}
         </p>
       )}

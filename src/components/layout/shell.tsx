@@ -3,8 +3,9 @@
 import { useState, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { MobileNavigation } from '@/components/layout/mobile-navigation';
-import { Sidebar } from './sidebar';
 import { Header } from './header';
+import { getHeaderTitle } from './navigation';
+import { Sidebar } from './sidebar';
 
 interface ShellProps {
   children: ReactNode;
@@ -12,16 +13,7 @@ interface ShellProps {
 
 export function Shell({ children }: ShellProps) {
   const [isMobileNavigationOpen, setMobileNavigationOpen] = useState(false);
-
   const pathname = usePathname();
-
-  const pageTitle = pathname.startsWith('/products/new')
-    ? 'Create Product'
-    : 'Inventory';
-
-  const closeMobileNavigation = () => {
-    setMobileNavigationOpen(false);
-  };
 
   return (
     <div className='min-h-screen bg-slate-50'>
@@ -31,7 +23,7 @@ export function Shell({ children }: ShellProps) {
 
       <div className='min-h-screen md:pl-64'>
         <Header
-          title={pageTitle}
+          title={getHeaderTitle(pathname)}
           onMenuClick={() => setMobileNavigationOpen(true)}
         />
 
@@ -42,7 +34,7 @@ export function Shell({ children }: ShellProps) {
 
       <MobileNavigation
         open={isMobileNavigationOpen}
-        onClose={closeMobileNavigation}
+        onClose={() => setMobileNavigationOpen(false)}
       />
     </div>
   );

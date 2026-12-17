@@ -1,6 +1,6 @@
-import type { ToastItem } from '@/types/common';
+import type { ToastItem, ViewMode } from '@/types/common';
 
-export type ViewMode = 'table' | 'card';
+export type { ViewMode };
 
 export type RetryActionPayload =
   | {
