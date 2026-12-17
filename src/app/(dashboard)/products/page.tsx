@@ -1,5 +1,6 @@
 import { Badge } from '@/components/ui/badge';
 import { EmptyState } from '@/components/ui/empty-state';
+import { ProductsApiPreview } from '@/features/products/components/products-api-preview';
 import { Package } from 'lucide-react';
 
 export default function ProductsPage() {
@@ -22,6 +23,8 @@ export default function ProductsPage() {
           </p>
         </div>
       </section>
+
+      <ProductsApiPreview />
 
       <section className='rounded-2xl border border-slate-200 bg-white shadow-sm'>
         <EmptyState

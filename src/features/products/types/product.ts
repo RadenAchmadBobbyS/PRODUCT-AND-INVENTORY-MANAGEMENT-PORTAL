@@ -19,7 +19,6 @@ export interface ProductMeta {
   qrCode: string;
 }
 
-/** Sesuai persis dengan response asli DummyJSON */
 export interface DummyJsonProduct {
   id: number;
   title: string;
@@ -56,40 +55,6 @@ export interface ProductsApiResponse {
   total: number;
   skip: number;
   limit: number;
-}
-
-/** Tambahan khusus dari requirement Feature 2 (Wizard) */
-export interface ProductVariation {
-  color: string;
-  size: string;
-  skuCode: string;
-  extraPrice: number;
-}
-
-export interface CreateProductPayload {
-  title: string;
-  brand: string;
-  category: string;
-  description: string;
-  price: number;
-  stock: number;
-  discountPercentage?: number;
-  weight: number;
-  dimensions: ProductDimensions;
-  requiresFragileHandling: boolean;
-  hazardousDisclaimer?: boolean;
-  specialShippingNotes?: string;
-  variations: ProductVariation[];
-}
-
-export interface UpdateProductPayload {
-  id: number;
-  title?: string;
-  price?: number;
-  stock?: number;
-  category?: string;
-  brand?: string;
-  description?: string;
 }
 
 export interface DeleteProductResponse extends DummyJsonProduct {

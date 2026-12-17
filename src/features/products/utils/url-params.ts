@@ -1,4 +1,4 @@
-import type { SortOption } from '@/types/common';
+import type { SortOption } from '@/features/products/types/product-query';
 
 export interface InventoryUrlState {
   search: string;

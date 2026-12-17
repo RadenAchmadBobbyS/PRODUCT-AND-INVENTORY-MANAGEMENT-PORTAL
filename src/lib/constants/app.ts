@@ -4,7 +4,9 @@ export const APP_CONFIG = {
 } as const;
 
 export const API_CONFIG = {
-  baseUrl: process.env.NEXT_PUBLIC_DUMMYJSON_BASE_URL,
+  baseUrl:
+    process.env.NEXT_PUBLIC_DUMMYJSON_BASE_URL?.trim() ||
+    'https://dummyjson.com',
 } as const;
 
 export const PRODUCT_CONFIG = {
