@@ -1,6 +1,6 @@
 import { Suspense, type ReactNode } from 'react';
 import { Shell } from '@/components/layout/shell';
-import StoreProvider from '@/providers/store-providers';
+import StoreProvider from '@/providers/store-provider';
 import Loading from './loading';
 
 interface DashboardLayoutProps {
