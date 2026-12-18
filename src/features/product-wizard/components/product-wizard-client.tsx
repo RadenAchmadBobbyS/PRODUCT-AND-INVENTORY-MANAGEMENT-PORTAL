@@ -1,106 +1,38 @@
 'use client';
 
-import { useMemo } from 'react';
 import Link from 'next/link';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { FormProvider } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
-import { useGetCategoriesQuery } from '@/features/products/api/products-api';
 import { BasicInfoStep } from '@/features/product-wizard/components/basic-info-step';
+import { DraftResumeBanner } from '@/features/product-wizard/components/draft-resume-banner';
 import { PricingVariationsStep } from '@/features/product-wizard/components/pricing-variations-step';
-import { WizardStepPlaceholder } from '@/features/product-wizard/components/wizard-step-placeholder';
+import { ReviewStep } from '@/features/product-wizard/components/review-step';
+import { ShippingDetailsStep } from '@/features/product-wizard/components/shipping-details-step';
 import { WizardStepper } from '@/features/product-wizard/components/wizard-stepper';
-import {
-  WIZARD_STEP_FIELDS,
-  type WizardStep,
-} from '@/features/product-wizard/constants/wizard-steps';
-import { productWizardSchema } from '@/features/product-wizard/schemas/product-wizard-schema';
-import {
-  saveWizardDraft,
-  selectWizardDraft,
-  selectWizardStep,
-  setWizardStep,
-} from '@/features/product-wizard/store/product-wizard-slice';
-import type { CreateProductFormValues } from '@/features/product-wizard/types/product-form';
+import { useProductWizard } from '@/features/product-wizard/hooks/use-product-wizard';
 import { ROUTES } from '@/lib/constants/app';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
-
-const STEP_PLACEHOLDERS: Record<
-  Exclude<WizardStep, 1 | 2>,
-  { title: string; description: string }
-> = {
-  3: {
-    title: 'Shipping & Handling Details (Part 8)',
-    description:
-      'Weight, dimensions, and conditional fragile handling validation will be added in Part 8.',
-  },
-  4: {
-    title: 'Review & Draft Persistence (Part 8)',
-    description:
-      'Interactive step summary, LocalStorage draft restore, and DummyJSON product submission will be completed in Part 8.',
-  },
-};
 
 export function ProductWizardClient() {
-  const dispatch = useAppDispatch();
-  const currentStep = useAppSelector(selectWizardStep);
-  const draft = useAppSelector(selectWizardDraft);
-
   const {
-    data: categories,
-    isLoading: isCategoriesLoading,
-    isError: isCategoriesError,
-    refetch: refetchCategories,
-  } = useGetCategoriesQuery();
-
-  const categoryOptions = useMemo(
-    () =>
-      categories?.map((item) => ({ value: item.slug, label: item.name })) ?? [],
-    [categories],
-  );
-
-  const methods = useForm<CreateProductFormValues>({
-    resolver: yupResolver(productWizardSchema),
-    defaultValues: draft,
-    mode: 'onTouched',
-  });
-
-  const { trigger, getValues } = methods;
-
-  const handleSelectStep = (step: WizardStep) => {
-    if (step > currentStep) {
-      return;
-    }
-
-    dispatch(saveWizardDraft({ values: getValues() }));
-    dispatch(setWizardStep(step));
-  };
-
-  const handleNextStep = async () => {
-    const fieldsToValidate = WIZARD_STEP_FIELDS[currentStep];
-    if (fieldsToValidate.length > 0) {
-      const isValid = await trigger(fieldsToValidate);
-      if (!isValid) {
-        return;
-      }
-    }
-
-    dispatch(saveWizardDraft({ values: getValues() }));
-
-    if (currentStep < 4) {
-      dispatch(setWizardStep((currentStep + 1) as WizardStep));
-    }
-  };
-
-  const handlePreviousStep = () => {
-    if (currentStep <= 1) {
-      return;
-    }
-
-    dispatch(saveWizardDraft({ values: getValues() }));
-    dispatch(setWizardStep((currentStep - 1) as WizardStep));
-  };
+    methods,
+    currentStep,
+    categoryOptions,
+    isCategoriesLoading,
+    isCategoriesError,
+    pendingDraft,
+    submitError,
+    isSubmitting,
+    goToStep,
+    handleSelectStep,
+    handleNextStep,
+    handlePreviousStep,
+    handleRetryCategories,
+    handleRetrySubmit,
+    handleFormSubmit,
+    resumeSavedDraft,
+    clearPersistedDraft,
+  } = useProductWizard();
 
   const renderStepContent = () => {
     switch (currentStep) {
@@ -110,17 +42,20 @@ export function ProductWizardClient() {
             categoryOptions={categoryOptions}
             isCategoriesLoading={isCategoriesLoading}
             isCategoriesError={isCategoriesError}
-            onRetryCategories={() => void refetchCategories()}
+            onRetryCategories={handleRetryCategories}
           />
         );
       case 2:
         return <PricingVariationsStep />;
       case 3:
+        return <ShippingDetailsStep />;
       case 4:
         return (
-          <WizardStepPlaceholder
-            title={STEP_PLACEHOLDERS[currentStep].title}
-            description={STEP_PLACEHOLDERS[currentStep].description}
+          <ReviewStep
+            categoryOptions={categoryOptions}
+            submitError={submitError}
+            onEditStep={goToStep}
+            onRetrySubmit={handleRetrySubmit}
           />
         );
     }
@@ -129,13 +64,23 @@ export function ProductWizardClient() {
   return (
     <FormProvider {...methods}>
       <div className='space-y-6'>
+        {pendingDraft && (
+          <DraftResumeBanner
+            title={pendingDraft.draft.title}
+            step={pendingDraft.step}
+            savedAt={pendingDraft.savedAt}
+            onResume={resumeSavedDraft}
+            onDiscard={clearPersistedDraft}
+          />
+        )}
+
         <WizardStepper
           currentStep={currentStep}
           onSelectStep={handleSelectStep}
         />
 
         <section className='rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6'>
-          <form onSubmit={(event) => event.preventDefault()} noValidate>
+          <form onSubmit={handleFormSubmit} noValidate>
             {renderStepContent()}
 
             <div className='mt-8 flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between'>
@@ -148,16 +93,27 @@ export function ProductWizardClient() {
                   <span>Back to Inventory</span>
                 </Link>
               ) : (
-                <Button variant='outline' onClick={handlePreviousStep}>
+                <Button
+                  variant='outline'
+                  onClick={handlePreviousStep}
+                  disabled={isSubmitting}
+                >
                   <ArrowLeft size={15} aria-hidden='true' />
                   <span>Previous</span>
                 </Button>
               )}
 
-              {currentStep < 4 && (
+              {currentStep < 4 ? (
                 <Button onClick={() => void handleNextStep()}>
                   <span>Next Step</span>
                   <ArrowRight size={15} aria-hidden='true' />
+                </Button>
+              ) : (
+                <Button type='submit' disabled={isSubmitting}>
+                  <CheckCircle2 size={15} aria-hidden='true' />
+                  <span>
+                    {isSubmitting ? 'Creating Product...' : 'Submit Product'}
+                  </span>
                 </Button>
               )}
             </div>

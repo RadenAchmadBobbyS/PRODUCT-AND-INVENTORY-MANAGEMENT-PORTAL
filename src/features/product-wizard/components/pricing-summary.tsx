@@ -3,6 +3,7 @@
 import { useWatch, type Control } from 'react-hook-form';
 import { Badge } from '@/components/ui/badge';
 import type { CreateProductFormValues } from '@/features/product-wizard/types/product-form';
+import { calculateEffectivePrice } from '@/features/product-wizard/utils/pricing';
 import { formatCurrency } from '@/lib/format';
 
 interface PricingSummaryProps {
@@ -15,17 +16,14 @@ export function PricingSummary({ control }: PricingSummaryProps) {
     name: ['price', 'discountPercentage'],
   });
 
-  const price = Number.isFinite(rawPrice) ? rawPrice : 0;
-  const discount =
-    typeof rawDiscount === 'number' && Number.isFinite(rawDiscount)
-      ? Math.min(Math.max(rawDiscount, 0), 99)
-      : 0;
+  const { basePrice, discount, effectivePrice } = calculateEffectivePrice(
+    rawPrice,
+    rawDiscount,
+  );
 
-  if (price <= 0) {
+  if (basePrice <= 0) {
     return null;
   }
-
-  const finalPrice = price * (1 - discount / 100);
 
   return (
     <div className='flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm'>
@@ -35,13 +33,13 @@ export function PricingSummary({ control }: PricingSummaryProps) {
         {discount > 0 && (
           <>
             <span className='text-xs text-slate-400 line-through'>
-              {formatCurrency(price)}
+              {formatCurrency(basePrice)}
             </span>
             <Badge variant='success'>-{discount}%</Badge>
           </>
         )}
         <span className='font-semibold text-slate-900'>
-          {formatCurrency(finalPrice)}
+          {formatCurrency(effectivePrice)}
         </span>
       </div>
     </div>

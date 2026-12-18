@@ -14,6 +14,7 @@ export interface CreateProductRequest {
   sku?: string;
   weight?: number;
   dimensions?: ProductDimensions;
+  shippingInformation?: string;
 }
 
 export type UpdateProductRequest = Partial<CreateProductRequest>;

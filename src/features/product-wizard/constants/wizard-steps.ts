@@ -12,6 +12,9 @@ export interface WizardStepMeta {
   description: string;
 }
 
+export const WIZARD_DRAFT_STORAGE_KEY = 'inventory_portal_product_wizard_draft';
+export const DRAFT_AUTOSAVE_DEBOUNCE_MS = 300;
+
 export const WIZARD_STEPS: readonly WizardStepMeta[] = [
   {
     step: 1,
@@ -41,7 +44,15 @@ export const WIZARD_STEP_FIELDS: Record<
 > = {
   1: ['title', 'brand', 'category', 'description'],
   2: ['price', 'stock', 'discountPercentage', 'variations'],
-  3: [],
+  3: [
+    'weight',
+    'dimensions.width',
+    'dimensions.height',
+    'dimensions.depth',
+    'requiresFragileHandling',
+    'hazardousDisclaimer',
+    'specialShippingNotes',
+  ],
   4: [],
 };
 

@@ -28,3 +28,17 @@ export function getStockBadge(stock: number): {
   }
   return { label: `In Stock (${stock})`, tone: 'success' };
 }
+
+export function formatSavedTimestamp(isoDate: string): string {
+  const parsed = new Date(isoDate);
+  if (Number.isNaN(parsed.getTime())) {
+    return 'recently';
+  }
+
+  return parsed.toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
