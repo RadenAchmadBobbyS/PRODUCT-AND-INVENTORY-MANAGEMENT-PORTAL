@@ -52,6 +52,11 @@ export const mockCategoriesResponse: CategoryItem[] = [
     name: 'Smartphones',
     url: `${BASE_URL}/products/category/smartphones`,
   },
+  {
+    slug: 'laptops',
+    name: 'Laptops',
+    url: `${BASE_URL}/products/category/laptops`,
+  },
 ];
 
 export const productHandlers = [

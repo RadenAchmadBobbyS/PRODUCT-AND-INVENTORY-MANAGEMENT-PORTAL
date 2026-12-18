@@ -1,7 +1,10 @@
-import { ClipboardList } from 'lucide-react';
-
+import type { Metadata } from 'next';
 import { Badge } from '@/components/ui/badge';
-import { EmptyState } from '@/components/ui/empty-state';
+import { ProductWizardClient } from '@/features/product-wizard/components/product-wizard-client';
+
+export const metadata: Metadata = {
+  title: 'Create Product',
+};
 
 export default function NewProductPage() {
   return (
@@ -19,13 +22,7 @@ export default function NewProductPage() {
         </p>
       </section>
 
-      <section className='rounded-2xl border border-slate-200 bg-white shadow-sm'>
-        <EmptyState
-          icon={<ClipboardList size={28} strokeWidth={1.6} />}
-          title='Product wizard is being prepared'
-          description='The multi-step product creation form and validation logic will be implemented in the upcoming wizard development phases.'
-        />
-      </section>
+      <ProductWizardClient />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useId } from 'react';
 import { AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -25,6 +25,9 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
+  const titleId = useId();
+  const descriptionId = useId();
+
   useEffect(() => {
     if (!open) return;
 
@@ -57,8 +60,8 @@ export function ConfirmDialog({
       <section
         role='alertdialog'
         aria-modal='true'
-        aria-labelledby='confirm-dialog-title'
-        aria-describedby='confirm-dialog-description'
+        aria-labelledby={titleId}
+        aria-describedby={descriptionId}
         className='w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl'
         onClick={(event) => event.stopPropagation()}
       >
@@ -67,14 +70,14 @@ export function ConfirmDialog({
         </div>
 
         <h2
-          id='confirm-dialog-title'
+          id={titleId}
           className='mt-4 text-lg font-semibold text-slate-900'
         >
           {title}
         </h2>
 
         <p
-          id='confirm-dialog-description'
+          id={descriptionId}
           className='mt-2 text-sm leading-6 text-slate-500'
         >
           {description}
