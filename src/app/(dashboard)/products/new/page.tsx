@@ -1,5 +1,10 @@
+import type { Metadata } from 'next';
 import { Badge } from '@/components/ui/badge';
 import { ProductWizardClient } from '@/features/product-wizard/components/product-wizard-client';
+
+export const metadata: Metadata = {
+  title: 'Create Product',
+};
 
 export default function NewProductPage() {
   return (

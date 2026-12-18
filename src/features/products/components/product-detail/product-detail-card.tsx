@@ -3,7 +3,7 @@
 import { Package, Star } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Thumbnail } from '@/components/ui/thumbnail';
-import { ProductMutationBadge } from '@/features/products/components/product-item-actions';
+import { ProductMutationBadge } from '@/features/products/components/product-mutation-badge';
 import type {
   OptimisticMutationType,
   OptimisticRollbackRecord,

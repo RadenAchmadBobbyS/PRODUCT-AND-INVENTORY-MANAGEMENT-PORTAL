@@ -12,10 +12,8 @@ import {
   formatProductMeta,
   getStockBadge,
 } from '@/lib/format';
-import {
-  ProductItemActions,
-  ProductMutationBadge,
-} from './product-item-actions';
+import { ProductItemActions } from './product-item-actions';
+import { ProductMutationBadge } from './product-mutation-badge';
 
 export function ProductsCardGrid({
   products,
