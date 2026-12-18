@@ -1,12 +1,8 @@
 import * as yup from 'yup';
+import { createProductTitleSchema } from '@/lib/yup';
 
 export const basicInfoSchema = yup.object({
-  title: yup
-    .string()
-    .trim()
-    .required('Product title is required')
-    .min(3, 'Product title must be at least 3 characters')
-    .max(100, 'Product title must be at most 100 characters'),
+  title: createProductTitleSchema(),
   brand: yup.string().trim().required('Brand is required'),
   category: yup.string().trim().required('Category is required'),
   description: yup

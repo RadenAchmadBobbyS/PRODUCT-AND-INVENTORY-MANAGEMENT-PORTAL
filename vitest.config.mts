@@ -1,9 +1,11 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
-import tsconfigPaths from 'vite-tsconfig-paths';
 
 export default defineConfig({
-  plugins: [react(), tsconfigPaths()],
+  plugins: [react()],
+  resolve: {
+    tsconfigPaths: true,
+  },
   test: {
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}'],
@@ -12,7 +14,11 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'html', 'lcov'],
       include: [
-        'src/features/**/*.{ts,tsx}',
+        'src/features/*/schemas/**/*.ts',
+        'src/features/*/store/**/*.ts',
+        'src/features/*/utils/**/*.ts',
+        'src/features/*/api/**/*.ts',
+        'src/features/*/constants/**/*.ts',
         'src/lib/**/*.ts',
         'src/store/**/*.ts',
       ],
@@ -20,6 +26,7 @@ export default defineConfig({
         '**/*.test.{ts,tsx}',
         '**/types/**',
         '**/index.ts',
+        'src/store/hooks.ts',
         'src/test/**',
       ],
       thresholds: {

@@ -1,22 +1,13 @@
 import * as yup from 'yup';
-import { emptyOrNaNToUndefined } from '@/lib/yup';
-
-function createPositiveMeasurementSchema(label: string) {
-  return yup
-    .number()
-    .transform(emptyOrNaNToUndefined)
-    .typeError(`${label} must be a valid number`)
-    .required(`${label} is required`)
-    .moreThan(0, `${label} must be greater than 0`);
-}
+import { createPositiveNumberSchema } from '@/lib/yup';
 
 export const shippingDetailsFields = {
-  weight: createPositiveMeasurementSchema('Weight'),
+  weight: createPositiveNumberSchema('Weight'),
   dimensions: yup
     .object({
-      width: createPositiveMeasurementSchema('Width'),
-      height: createPositiveMeasurementSchema('Height'),
-      depth: createPositiveMeasurementSchema('Depth'),
+      width: createPositiveNumberSchema('Width'),
+      height: createPositiveNumberSchema('Height'),
+      depth: createPositiveNumberSchema('Depth'),
     })
     .required(),
   requiresFragileHandling: yup.boolean().required(),

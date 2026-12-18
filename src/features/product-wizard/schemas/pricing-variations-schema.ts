@@ -1,6 +1,10 @@
 import * as yup from 'yup';
 import type { ProductVariation } from '@/features/product-wizard/types/product-form';
-import { emptyOrNaNToUndefined } from '@/lib/yup';
+import {
+  createNonNegativeIntegerSchema,
+  createPositiveNumberSchema,
+  emptyOrNaNToUndefined,
+} from '@/lib/yup';
 
 export const SKU_CODE_PATTERN = /^SKU-[A-Z]{3}-[0-9]{4}$/;
 
@@ -54,19 +58,8 @@ export const productVariationSchema: yup.ObjectSchema<ProductVariation> =
   });
 
 export const pricingVariationsFields = {
-  price: yup
-    .number()
-    .transform(emptyOrNaNToUndefined)
-    .typeError('Base price must be a valid number')
-    .required('Base price is required')
-    .moreThan(0, 'Base price must be greater than 0'),
-  stock: yup
-    .number()
-    .transform(emptyOrNaNToUndefined)
-    .typeError('Stock quantity must be a valid number')
-    .required('Stock quantity is required')
-    .integer('Stock quantity must be a whole number')
-    .min(0, 'Stock quantity cannot be negative'),
+  price: createPositiveNumberSchema('Base price'),
+  stock: createNonNegativeIntegerSchema('Stock quantity'),
   discountPercentage: yup
     .number()
     .transform(emptyOrNaNToUndefined)

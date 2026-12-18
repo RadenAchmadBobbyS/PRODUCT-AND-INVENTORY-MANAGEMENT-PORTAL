@@ -8,15 +8,12 @@ import type {
   ProductVariation,
 } from '@/features/product-wizard/types/product-form';
 import { readStorage, removeStorage, writeStorage } from '@/lib/storage';
+import { isRecord } from '@/lib/type-guards';
 
 export interface StoredWizardDraft {
   draft: CreateProductFormValues;
   step: WizardStep;
   savedAt: string;
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null;
 }
 
 function toWizardStep(value: unknown): WizardStep {
