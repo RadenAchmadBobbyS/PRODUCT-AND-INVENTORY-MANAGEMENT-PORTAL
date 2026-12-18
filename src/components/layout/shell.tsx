@@ -6,6 +6,7 @@ import { MobileNavigation } from '@/components/layout/mobile-navigation';
 import { Header } from './header';
 import { getHeaderTitle } from './navigation';
 import { Sidebar } from './sidebar';
+import { Toaster } from './toaster';
 
 interface ShellProps {
   children: ReactNode;
@@ -36,6 +37,8 @@ export function Shell({ children }: ShellProps) {
         open={isMobileNavigationOpen}
         onClose={() => setMobileNavigationOpen(false)}
       />
+
+      <Toaster />
     </div>
   );
 }

@@ -22,7 +22,6 @@ interface ProductsToolbarProps {
   viewMode: ViewMode;
   onViewModeChange: (mode: ViewMode) => void;
   activeFilterCount: number;
-  onResetFilters: () => void;
   onOpenMobileFilters: () => void;
 }
 
@@ -39,7 +38,6 @@ export function ProductsToolbar({
   viewMode,
   onViewModeChange,
   activeFilterCount,
-  onResetFilters,
   onOpenMobileFilters,
 }: ProductsToolbarProps) {
   return (

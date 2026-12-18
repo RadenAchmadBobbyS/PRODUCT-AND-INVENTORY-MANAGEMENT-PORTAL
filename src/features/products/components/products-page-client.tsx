@@ -3,13 +3,17 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Plus } from 'lucide-react';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { ErrorState } from '@/components/ui/error-state';
 import { Pagination } from '@/components/ui/pagination';
 import { cn } from '@/lib/cn';
 import { ROUTES } from '@/lib/constants/app';
 import { useGetCategoriesQuery } from '@/features/products/api/products-api';
 import { useInventoryProductsQuery } from '@/features/products/hooks/use-inventory-products-query';
+import { useProductMutations } from '@/features/products/hooks/use-product-mutations';
 import { useProductsQueryState } from '@/features/products/hooks/use-products-query-state';
+import type { ProductListViewProps } from '@/features/products/types/product-ui';
+import { ProductEditDrawer } from './product-edit-drawer';
 import { ProductsCardGrid } from './products-card-grid';
 import { ProductsEmptyState } from './products-empty-state';
 import { ProductsFiltersDrawer } from './products-filters-drawer';
@@ -33,6 +37,20 @@ export function ProductsPageClient() {
     activeFilterCount,
   } = useProductsQueryState();
 
+  const {
+    editingProduct,
+    deletingProduct,
+    pendingById,
+    rollbackById,
+    openEditDrawer,
+    closeEditDrawer,
+    submitProductUpdate,
+    openDeleteConfirm,
+    closeDeleteConfirm,
+    confirmProductDelete,
+    dismissRollback,
+  } = useProductMutations();
+
   const { data: categories, isLoading: isCategoriesLoading } =
     useGetCategoriesQuery();
 
@@ -42,18 +60,20 @@ export function ProductsPageClient() {
     [categories],
   );
 
-  const {
-    products,
-    total,
-    pageSize,
-    isLoading,
-    isFetching,
-    isError,
-    refetch,
-  } = useInventoryProductsQuery(filters);
+  const { products, total, pageSize, isLoading, isFetching, isError, refetch } =
+    useInventoryProductsQuery(filters);
 
   const isOutOfRangePage =
     !isLoading && !isError && products.length === 0 && filters.page > 1;
+
+  const listViewProps: ProductListViewProps = {
+    products,
+    pendingById,
+    rollbackById,
+    onEditProduct: openEditDrawer,
+    onDeleteProduct: openDeleteConfirm,
+    onDismissRollback: dismissRollback,
+  };
 
   return (
     <div className='space-y-5'>
@@ -91,7 +111,6 @@ export function ProductsPageClient() {
         viewMode={filters.viewMode}
         onViewModeChange={updateViewMode}
         activeFilterCount={activeFilterCount}
-        onResetFilters={resetAllFilters}
         onOpenMobileFilters={() => setFilterDrawerOpen(true)}
       />
 
@@ -120,9 +139,9 @@ export function ProductsPageClient() {
           )}
         >
           {filters.viewMode === 'table' ? (
-            <ProductsTable products={products} />
+            <ProductsTable {...listViewProps} />
           ) : (
-            <ProductsCardGrid products={products} />
+            <ProductsCardGrid {...listViewProps} />
           )}
 
           <Pagination
@@ -147,6 +166,26 @@ export function ProductsPageClient() {
         sort={filters.sort}
         onSortChange={updateSort}
         onResetFilters={resetAllFilters}
+      />
+
+      <ProductEditDrawer
+        product={editingProduct}
+        onClose={closeEditDrawer}
+        onSubmit={submitProductUpdate}
+      />
+
+      <ConfirmDialog
+        open={Boolean(deletingProduct)}
+        title='Delete Product'
+        description={
+          deletingProduct
+            ? `Are you sure you want to remove "${deletingProduct.title}" from inventory?`
+            : ''
+        }
+        confirmLabel='Delete'
+        cancelLabel='Cancel'
+        onConfirm={confirmProductDelete}
+        onCancel={closeDeleteConfirm}
       />
     </div>
   );

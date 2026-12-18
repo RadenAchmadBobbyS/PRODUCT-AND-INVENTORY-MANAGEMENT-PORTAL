@@ -1,12 +1,16 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { baseApi } from '@/lib/api/base-api';
 import productsFilterReducer from '@/features/products/store/products-filter-slice';
+import productsMutationReducer from '@/features/products/store/products-mutation-slice';
+import toastReducer from '@/store/toast-slice';
 
 export const makeStore = () => {
   return configureStore({
     reducer: {
       [baseApi.reducerPath]: baseApi.reducer,
       productsFilter: productsFilterReducer,
+      productsMutation: productsMutationReducer,
+      toast: toastReducer,
     },
 
     middleware: (getDefaultMiddleware) =>

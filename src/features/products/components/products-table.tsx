@@ -1,8 +1,10 @@
+'use client';
+
 import Link from 'next/link';
 import { Eye, Package, Star } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Thumbnail } from '@/components/ui/thumbnail';
-import type { DummyJsonProduct } from '@/features/products/types/product';
+import type { ProductListViewProps } from '@/features/products/types/product-ui';
 import { API_CONFIG, ROUTES } from '@/lib/constants/app';
 import {
   formatCategoryName,
@@ -10,12 +12,19 @@ import {
   formatProductMeta,
   getStockBadge,
 } from '@/lib/format';
+import {
+  ProductItemActions,
+  ProductMutationBadge,
+} from './product-item-actions';
 
-interface ProductsTableProps {
-  products: readonly DummyJsonProduct[];
-}
-
-export function ProductsTable({ products }: ProductsTableProps) {
+export function ProductsTable({
+  products,
+  pendingById,
+  rollbackById,
+  onEditProduct,
+  onDeleteProduct,
+  onDismissRollback,
+}: ProductListViewProps) {
   return (
     <div className='overflow-x-auto rounded-xl border border-slate-200 bg-white'>
       <table className='min-w-full divide-y divide-slate-200 text-left text-sm'>
@@ -37,7 +46,7 @@ export function ProductsTable({ products }: ProductsTableProps) {
               Rating
             </th>
             <th scope='col' className='px-4 py-3 text-right'>
-              Action
+              Actions
             </th>
           </tr>
         </thead>
@@ -46,6 +55,8 @@ export function ProductsTable({ products }: ProductsTableProps) {
           {products.map((product) => {
             const stockBadge = getStockBadge(product.stock);
             const detailHref = ROUTES.productDetail(product.id);
+            const pendingAction = pendingById[product.id];
+            const rollbackRecord = rollbackById[product.id];
 
             return (
               <tr key={product.id} className='hover:bg-slate-50'>
@@ -61,12 +72,19 @@ export function ProductsTable({ products }: ProductsTableProps) {
                     />
 
                     <div className='min-w-0'>
-                      <Link
-                        href={detailHref}
-                        className='block max-w-xs truncate font-medium text-slate-900 hover:underline'
-                      >
-                        {product.title}
-                      </Link>
+                      <div className='flex items-center gap-2'>
+                        <Link
+                          href={detailHref}
+                          className='block max-w-xs truncate font-medium text-slate-900 hover:underline'
+                        >
+                          {product.title}
+                        </Link>
+                        <ProductMutationBadge
+                          pendingAction={pendingAction}
+                          rollbackRecord={rollbackRecord}
+                          onDismissRollback={onDismissRollback}
+                        />
+                      </div>
                       <p className='truncate text-xs text-slate-500'>
                         {formatProductMeta(product.brand, product.sku)}
                       </p>
@@ -100,14 +118,23 @@ export function ProductsTable({ products }: ProductsTableProps) {
                 </td>
 
                 <td className='px-4 py-3 text-right whitespace-nowrap'>
-                  <Link
-                    href={detailHref}
-                    aria-label={`View ${product.title}`}
-                    title='View details'
-                    className='inline-flex size-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900'
-                  >
-                    <Eye size={15} aria-hidden='true' />
-                  </Link>
+                  <div className='inline-flex items-center justify-end gap-1.5'>
+                    <Link
+                      href={detailHref}
+                      aria-label={`View ${product.title}`}
+                      title='View details'
+                      className='inline-flex size-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900'
+                    >
+                      <Eye size={15} aria-hidden='true' />
+                    </Link>
+
+                    <ProductItemActions
+                      product={product}
+                      isPending={Boolean(pendingAction)}
+                      onEdit={onEditProduct}
+                      onDelete={onDeleteProduct}
+                    />
+                  </div>
                 </td>
               </tr>
             );
