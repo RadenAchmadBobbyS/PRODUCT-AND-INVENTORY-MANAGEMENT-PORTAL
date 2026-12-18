@@ -6,8 +6,8 @@ A responsive product and inventory management portal built with **Next.js (App R
 
 ## Links
 
-- **Live Demo (Vercel):** `https://<your-vercel-app>.vercel.app`
-- **GitHub Repository:** `https://github.com/<your-username>/<your-repo>`
+- **Live Demo (Vercel):** `https://product-and-inventory-management-po.vercel.app/products`
+- **GitHub Repository:** `https://github.com/RadenAchmadBobbyS/PRODUCT-AND-INVENTORY-MANAGEMENT-PORTAL`
 
 ---
 
