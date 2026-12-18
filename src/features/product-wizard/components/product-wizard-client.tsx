@@ -104,12 +104,20 @@ export function ProductWizardClient() {
               )}
 
               {currentStep < 4 ? (
-                <Button onClick={() => void handleNextStep()}>
+                <Button
+                  key='next-step-button'
+                  type='button'
+                  onClick={() => void handleNextStep()}
+                >
                   <span>Next Step</span>
                   <ArrowRight size={15} aria-hidden='true' />
                 </Button>
               ) : (
-                <Button type='submit' disabled={isSubmitting}>
+                <Button
+                  key='submit-product-button'
+                  type='submit'
+                  disabled={isSubmitting}
+                >
                   <CheckCircle2 size={15} aria-hidden='true' />
                   <span>
                     {isSubmitting ? 'Creating Product...' : 'Submit Product'}
