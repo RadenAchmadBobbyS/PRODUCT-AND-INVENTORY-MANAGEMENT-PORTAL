@@ -1,3 +1,5 @@
+export type ViewMode = 'table' | 'card';
+
 export interface ToastItem<TRetry = unknown> {
   id: string;
   variant: 'success' | 'error' | 'info';

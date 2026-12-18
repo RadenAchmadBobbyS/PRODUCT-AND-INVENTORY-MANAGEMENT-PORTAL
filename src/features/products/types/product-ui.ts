@@ -1,6 +1,11 @@
-import type { ToastItem } from '@/types/common';
+import type {
+  OptimisticMutationType,
+  OptimisticRollbackRecord,
+} from '@/features/products/store/products-mutation-slice';
+import type { DummyJsonProduct } from '@/features/products/types/product';
+import type { ToastItem, ViewMode } from '@/types/common';
 
-export type ViewMode = 'table' | 'card';
+export type { ViewMode };
 
 export type RetryActionPayload =
   | {
@@ -18,3 +23,12 @@ export type RetryActionPayload =
     };
 
 export type ProductToastItem = ToastItem<RetryActionPayload>;
+
+export interface ProductListViewProps {
+  products: readonly DummyJsonProduct[];
+  pendingById: Record<number, OptimisticMutationType>;
+  rollbackById: Record<number, OptimisticRollbackRecord>;
+  onEditProduct: (product: DummyJsonProduct) => void;
+  onDeleteProduct: (product: DummyJsonProduct) => void;
+  onDismissRollback: (productId: number) => void;
+}

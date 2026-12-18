@@ -7,6 +7,15 @@ export function formatCurrency(amount: number): string {
   }).format(amount);
 }
 
+export function formatCategoryName(category: string): string {
+  return category.replace(/-/g, ' ');
+}
+
+export function formatProductMeta(brand?: string, sku?: string): string {
+  const normalizedBrand = brand?.trim() || 'Unbranded';
+  return sku?.trim() ? `${normalizedBrand} · ${sku.trim()}` : normalizedBrand;
+}
+
 export function getStockBadge(stock: number): {
   label: string;
   tone: 'success' | 'warning' | 'danger';

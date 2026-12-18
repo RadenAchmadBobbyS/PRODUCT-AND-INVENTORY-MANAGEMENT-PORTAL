@@ -2,25 +2,13 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Package, Plus, Boxes } from 'lucide-react';
+import { Boxes } from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { SIDEBAR_NAVIGATION_ITEMS } from './navigation';
 
 interface SidebarProps {
   onNavigate?: () => void;
 }
-
-const navigationItems = [
-  {
-    label: 'Inventory',
-    href: '/products',
-    icon: Package,
-  },
-  {
-    label: 'Add Product',
-    href: '/products/new',
-    icon: Plus,
-  },
-];
 
 export function Sidebar({ onNavigate }: SidebarProps) {
   const pathname = usePathname();
@@ -48,7 +36,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
           </p>
 
           <div className='space-y-1'>
-            {navigationItems.map((item) => {
+            {SIDEBAR_NAVIGATION_ITEMS.map((item) => {
               const Icon = item.icon;
 
               const isActive =
