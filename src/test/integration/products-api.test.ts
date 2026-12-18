@@ -1,26 +1,10 @@
-import {
-  afterAll,
-  afterEach,
-  beforeAll,
-  describe,
-  expect,
-  it,
-  vi,
-} from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { productsApi } from '@/features/products/api/products-api';
 import { makeStore } from '@/store/store';
 import {
   mockCategoriesResponse,
   mockProductsResponse,
 } from '@/test/mocks/handlers';
-import { server } from '@/test/mocks/server';
-
-beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));
-afterEach(() => {
-  server.resetHandlers();
-  vi.restoreAllMocks();
-});
-afterAll(() => server.close());
 
 describe('productsApi integration', () => {
   it('fetches paginated products with default and custom arguments', async () => {

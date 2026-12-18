@@ -18,6 +18,12 @@ const initialState: ProductWizardState = {
   lastSavedAt: null,
 };
 
+function cloneVariations(
+  variations: CreateProductFormValues['variations'],
+): CreateProductFormValues['variations'] {
+  return variations.map((variation) => ({ ...variation }));
+}
+
 const productWizardSlice = createSlice({
   name: 'productWizard',
   initialState,
@@ -39,7 +45,9 @@ const productWizardSlice = createSlice({
           ...state.draft.dimensions,
           ...action.payload.values.dimensions,
         },
-        variations: action.payload.values.variations ?? state.draft.variations,
+        variations: cloneVariations(
+          action.payload.values.variations ?? state.draft.variations,
+        ),
       };
       state.lastSavedAt = action.payload.savedAt ?? new Date().toISOString();
     },
@@ -51,7 +59,11 @@ const productWizardSlice = createSlice({
         savedAt?: string | null;
       }>,
     ) {
-      state.draft = action.payload.draft;
+      state.draft = {
+        ...action.payload.draft,
+        dimensions: { ...action.payload.draft.dimensions },
+        variations: cloneVariations(action.payload.draft.variations),
+      };
       state.currentStep = action.payload.step ?? 1;
       state.lastSavedAt = action.payload.savedAt ?? null;
     },

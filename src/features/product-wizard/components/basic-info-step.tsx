@@ -1,6 +1,6 @@
 'use client';
 
-import { Controller, useFormContext } from 'react-hook-form';
+import { Controller, useFormContext, useWatch } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, type SelectOption } from '@/components/ui/select';
@@ -23,11 +23,11 @@ export function BasicInfoStep({
   const {
     control,
     register,
-    watch,
     formState: { errors },
   } = useFormContext<CreateProductFormValues>();
 
-  const descriptionLength = (watch('description') ?? '').trim().length;
+  const description = useWatch({ control, name: 'description' });
+  const descriptionLength = (description ?? '').trim().length;
 
   return (
     <div className='space-y-5'>

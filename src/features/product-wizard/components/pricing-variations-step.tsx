@@ -10,10 +10,7 @@ import { PricingSummary } from '@/features/product-wizard/components/pricing-sum
 import { SkuVariationRow } from '@/features/product-wizard/components/sku-variation-row';
 import { DEFAULT_PRODUCT_VARIATION } from '@/features/product-wizard/constants/wizard-steps';
 import type { CreateProductFormValues } from '@/features/product-wizard/types/product-form';
-
-function parseOptionalNumber(value: string): number | undefined {
-  return value.trim() === '' ? undefined : Number(value);
-}
+import { parseOptionalNumber } from '../utils/parse-optional-number';
 
 export function PricingVariationsStep() {
   const {

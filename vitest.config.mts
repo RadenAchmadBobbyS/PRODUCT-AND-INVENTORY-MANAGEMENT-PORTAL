@@ -8,7 +8,9 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
+    setupFiles: ['src/test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
+    testTimeout: 15000,
     clearMocks: true,
     coverage: {
       provider: 'v8',

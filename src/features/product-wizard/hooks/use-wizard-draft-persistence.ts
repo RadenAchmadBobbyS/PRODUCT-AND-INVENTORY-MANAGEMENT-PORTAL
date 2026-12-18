@@ -7,7 +7,11 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react';
-import type { UseFormGetValues, UseFormReset, UseFormWatch } from 'react-hook-form';
+import type {
+  UseFormGetValues,
+  UseFormReset,
+  UseFormWatch,
+} from 'react-hook-form';
 import {
   DEFAULT_PRODUCT_WIZARD_VALUES,
   DRAFT_AUTOSAVE_DEBOUNCE_MS,
@@ -60,8 +64,7 @@ export function useWizardDraftPersistence({
     [isHydrated, lastSavedAt],
   );
 
-  const pendingDraft =
-    promptStatus === 'pending' ? initialSavedDraft : null;
+  const pendingDraft = promptStatus === 'pending' ? initialSavedDraft : null;
 
   const persistDraft = useCallback(
     (values: CreateProductFormValues, step: WizardStep) => {
@@ -74,7 +77,7 @@ export function useWizardDraftPersistence({
   );
 
   useEffect(() => {
-    if (!isHydrated || pendingDraft) {
+    if (!isHydrated) {
       return;
     }
 
@@ -115,7 +118,7 @@ export function useWizardDraftPersistence({
       window.clearTimeout(timeoutId);
       subscription.unsubscribe();
     };
-  }, [currentStep, getValues, isHydrated, pendingDraft, persistDraft, watch]);
+  }, [currentStep, getValues, isHydrated, persistDraft, watch]);
 
   const resumeSavedDraft = useCallback(() => {
     if (!pendingDraft) {
