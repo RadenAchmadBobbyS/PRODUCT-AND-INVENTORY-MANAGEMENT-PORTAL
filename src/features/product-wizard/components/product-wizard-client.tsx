@@ -8,6 +8,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
 import { useGetCategoriesQuery } from '@/features/products/api/products-api';
 import { BasicInfoStep } from '@/features/product-wizard/components/basic-info-step';
+import { PricingVariationsStep } from '@/features/product-wizard/components/pricing-variations-step';
 import { WizardStepPlaceholder } from '@/features/product-wizard/components/wizard-step-placeholder';
 import { WizardStepper } from '@/features/product-wizard/components/wizard-stepper';
 import {
@@ -26,14 +27,9 @@ import { ROUTES } from '@/lib/constants/app';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 
 const STEP_PLACEHOLDERS: Record<
-  Exclude<WizardStep, 1>,
+  Exclude<WizardStep, 1 | 2>,
   { title: string; description: string }
 > = {
-  2: {
-    title: 'Pricing, Stock & SKU Variations (Part 7)',
-    description:
-      'Step 1 validation passed and your basic info is saved in Redux. Dynamic SKU variations and pricing rules will be added in Part 7.',
-  },
   3: {
     title: 'Shipping & Handling Details (Part 8)',
     description:
@@ -106,6 +102,30 @@ export function ProductWizardClient() {
     dispatch(setWizardStep((currentStep - 1) as WizardStep));
   };
 
+  const renderStepContent = () => {
+    switch (currentStep) {
+      case 1:
+        return (
+          <BasicInfoStep
+            categoryOptions={categoryOptions}
+            isCategoriesLoading={isCategoriesLoading}
+            isCategoriesError={isCategoriesError}
+            onRetryCategories={() => void refetchCategories()}
+          />
+        );
+      case 2:
+        return <PricingVariationsStep />;
+      case 3:
+      case 4:
+        return (
+          <WizardStepPlaceholder
+            title={STEP_PLACEHOLDERS[currentStep].title}
+            description={STEP_PLACEHOLDERS[currentStep].description}
+          />
+        );
+    }
+  };
+
   return (
     <FormProvider {...methods}>
       <div className='space-y-6'>
@@ -116,19 +136,7 @@ export function ProductWizardClient() {
 
         <section className='rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6'>
           <form onSubmit={(event) => event.preventDefault()} noValidate>
-            {currentStep === 1 ? (
-              <BasicInfoStep
-                categoryOptions={categoryOptions}
-                isCategoriesLoading={isCategoriesLoading}
-                isCategoriesError={isCategoriesError}
-                onRetryCategories={() => void refetchCategories()}
-              />
-            ) : (
-              <WizardStepPlaceholder
-                title={STEP_PLACEHOLDERS[currentStep].title}
-                description={STEP_PLACEHOLDERS[currentStep].description}
-              />
-            )}
+            {renderStepContent()}
 
             <div className='mt-8 flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between'>
               {currentStep === 1 ? (

@@ -1,5 +1,8 @@
 import type { Path } from 'react-hook-form';
-import type { CreateProductFormValues } from '@/features/product-wizard/types/product-form';
+import type {
+  CreateProductFormValues,
+  ProductVariation,
+} from '@/features/product-wizard/types/product-form';
 
 export type WizardStep = 1 | 2 | 3 | 4;
 
@@ -37,9 +40,16 @@ export const WIZARD_STEP_FIELDS: Record<
   Path<CreateProductFormValues>[]
 > = {
   1: ['title', 'brand', 'category', 'description'],
-  2: [],
+  2: ['price', 'stock', 'discountPercentage', 'variations'],
   3: [],
   4: [],
+};
+
+export const DEFAULT_PRODUCT_VARIATION: ProductVariation = {
+  color: '',
+  size: '',
+  skuCode: '',
+  extraPrice: 0,
 };
 
 export const DEFAULT_PRODUCT_WIZARD_VALUES: CreateProductFormValues = {

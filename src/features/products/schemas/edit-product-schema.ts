@@ -1,11 +1,5 @@
 import * as yup from 'yup';
-
-function emptyOrNaNToUndefined(value: unknown, originalValue: unknown) {
-  if (originalValue === '' || Number.isNaN(value)) {
-    return undefined;
-  }
-  return value;
-}
+import { emptyOrNaNToUndefined } from '@/lib/yup';
 
 export const editProductSchema = yup.object({
   title: yup
